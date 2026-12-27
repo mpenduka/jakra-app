@@ -21,6 +21,7 @@
 .table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;min-width:570px}.data-table th{text-align:left;color:#77867b;font:9px 'DM Mono';letter-spacing:.08em;padding:12px;border-bottom:1px solid var(--line);font-weight:400}.data-table td{padding:14px 12px;border-bottom:1px solid #1b251f;font-size:10px;color:#cbd8ce}.data-table tr:last-child td{border:0}.data-table td strong{color:#eff6f0}.status{display:inline-block;padding:5px 7px;border-radius:5px;background:#1c2b1e;color:var(--lime);font:8px 'DM Mono'}.status.pending{background:#30271c;color:#f3bc7c}.status.review{background:#1b2933;color:#8bc9ff}
 .money-grid{grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr)}.money-total{font-size:33px;font-weight:800;letter-spacing:-.06em;margin:14px 0 5px}.money-breakdown{display:grid;gap:13px;margin-top:20px}.bar-line{display:flex;justify-content:space-between;font-size:10px;margin-bottom:7px}.bar-track{height:6px;border-radius:10px;background:#202b24;overflow:hidden}.bar-fill{height:100%;border-radius:10px;background:var(--lime)}.empty-note{padding:30px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed #334137;border-radius:12px;line-height:1.8}
 .toast{position:fixed;bottom:22px;right:23px;background:#d2f77b;color:#11180d;padding:12px 16px;border-radius:10px;font-size:11px;font-weight:800;box-shadow:0 12px 35px #0008;transform:translateY(90px);opacity:0;transition:.3s;z-index:99}.toast.show{transform:none;opacity:1}.modal-backdrop{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:80;padding:20px}.modal-backdrop.show{display:grid}.modal{width:min(490px,100%);background:#101813;border:1px solid #334238;border-radius:18px;padding:22px;box-shadow:0 30px 100px #0009}.modal h2{font-size:18px;margin:0 0 7px}.modal p{font-size:11px;color:var(--muted);line-height:1.7}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.footer-note{font:9px 'DM Mono';color:#65736a;text-align:center;margin-top:28px;letter-spacing:.04em}
+.nav a{display:flex;align-items:center;gap:12px;color:#9aa79f;padding:11px 12px;border-radius:10px;font-size:12px;font-weight:650;transition:.2s;margin-top:9px;border-top:1px solid var(--line)}.nav a:hover{background:#151e19;color:#fff}.nav a .ico{width:17px;text-align:center;font-size:16px}.maker-foot{gap:8px;flex-wrap:wrap}.btn.small.shortlisted{border-color:#7f9a4b;color:var(--lime)}.row-actions{display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:1100px){:root{--side:215px}.stats{grid-template-columns:repeat(2,1fr)}.manufacturer-grid{grid-template-columns:repeat(2,1fr)}.chat-layout{grid-template-columns:1fr}.chat-layout>.card:not(.chat-card){display:none}}
 @media(max-width:760px){.sidebar{transform:translateX(-100%);width:260px}.sidebar.open{transform:translateX(0);box-shadow:20px 0 60px #0009}.main{margin-left:0}.topbar{height:62px;padding:0 17px}.mobile-menu{display:block}.content{padding:24px 16px 50px}.top-pill.hide-mobile{display:none}.page-head{align-items:flex-start;flex-direction:column}.stats{gap:9px}.card{padding:14px}.stat-value{font-size:23px}.overview-grid,.two-col,.designer-layout,.viewer-layout,.money-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.manufacturer-grid{grid-template-columns:1fr}.designer-layout>.card:first-child{order:2}.preview-panel{min-height:440px}.preview-stage{min-height:330px}.viewer{height:420px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top-actions{gap:6px}}
 @media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.quick-grid{grid-template-columns:1fr}.top-pill{display:none}}
@@ -29,7 +30,7 @@
 <body>
 <div class="shell">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brand-mark">J</div><div><div class="brand-name">JAKRA</div><div class="brand-sub">STUDIO / 001</div></div></div>
+  <a class="brand" href="../index.html" title="Back to the JAKRA site"><div class="brand-mark">J</div><div><div class="brand-name">JAKRA</div><div class="brand-sub">STUDIO / 001</div></div></a>
   <div class="workspace-label">WORKSPACE</div>
   <nav class="nav" id="nav">
     <button class="active" data-page="overview"><span class="ico">◫</span>Overview</button>
@@ -39,6 +40,7 @@
     <button data-page="manufacturers"><span class="ico">▦</span>Manufacturers</button>
     <button data-page="projects"><span class="ico">▤</span>My projects <span class="count" id="projectCount">02</span></button>
     <button data-page="financials"><span class="ico">↗</span>Financials</button>
+    <a href="../index.html"><span class="ico">←</span>Back to main site</a>
   </nav>
   <div class="side-bottom">
     <div class="side-status"><div><span class="status-dot"></span><strong>Prototype environment</strong></div><p>Local workspace · Demo data only. No real manufacturing orders are placed.</p></div>
@@ -52,9 +54,9 @@
   <div class="page-head"><div><div class="eyebrow">MONDAY, 27 DECEMBER · WORKSPACE 001</div><h1>Make something <span style="color:var(--lime)">real.</span></h1><p>Your product ideas, engineering workspace and manufacturing research — together in one place.</p></div><button class="btn primary" onclick="go('studio')">＋ Start a new idea</button></div>
   <div class="grid stats">
     <div class="card"><div class="card-top"><span class="card-label">ACTIVE PROJECTS</span><span class="card-icon">◇</span></div><div class="stat-value" id="statProjects">02</div><div class="stat-foot"><span class="positive">+1</span> this month</div></div>
-    <div class="card"><div class="card-top"><span class="card-label">ESTIMATED PROJECT VALUE</span><span class="card-icon">$</span></div><div class="stat-value">$8,450</div><div class="stat-foot">Illustrative planning estimate</div></div>
-    <div class="card"><div class="card-top"><span class="card-label">DESIGN ITERATIONS</span><span class="card-icon">⟳</span></div><div class="stat-value">14</div><div class="stat-foot">Across your demo projects</div></div>
-    <div class="card"><div class="card-top"><span class="card-label">SAVED MANUFACTURERS</span><span class="card-icon">▦</span></div><div class="stat-value" id="statMakers">03</div><div class="stat-foot">Demo directory entries</div></div>
+    <div class="card"><div class="card-top"><span class="card-label">ESTIMATED PROJECT VALUE</span><span class="card-icon">$</span></div><div class="stat-value" id="statValue">$8,450</div><div class="stat-foot">Illustrative planning estimate</div></div>
+    <div class="card"><div class="card-top"><span class="card-label">DESIGN ITERATIONS</span><span class="card-icon">⟳</span></div><div class="stat-value" id="statIterations">14</div><div class="stat-foot">Across your demo projects</div></div>
+    <div class="card"><div class="card-top"><span class="card-label">SAVED MANUFACTURERS</span><span class="card-icon">▦</span></div><div class="stat-value" id="statMakers">00</div><div class="stat-foot" id="statMakersFoot">Shortlist profiles to track them here</div></div>
   </div>
   <div class="grid overview-grid">
     <div class="card"><div class="card-top"><div><div class="section-title">Project activity</div><div class="section-sub">Illustrative activity across your workspace</div></div><span class="top-pill">LAST 7 DAYS</span></div><div class="chart-wrap"><canvas id="activityChart"></canvas></div><div class="chart-legend"><span><i class="legend-dot"></i>Design activity</span><span><i class="legend-dot" style="background:#5e8170"></i>Research activity</span></div></div>
@@ -76,7 +78,7 @@
   <div class="page-head"><div><div class="eyebrow">JAKRA INTELLIGENCE / CONCEPT MODE</div><h1>Meet <span style="color:var(--lime)">JAKRA AI.</span></h1><p>Describe what you want to make. Explore the idea, identify unknowns and shape a product brief worth investigating.</p></div><span class="top-pill">✳ AI ASSISTANT · SIMULATED</span></div>
   <div class="chat-layout">
     <div class="card chat-card">
-      <div class="chat-head"><div class="ai-orb"></div><div><strong>JAKRA AI — Product intelligence</strong><small>Concept exploration assistant</small></div><div class="right">● READY</div></div>
+      <div class="chat-head"><div class="ai-orb"></div><div><strong>JAKRA AI — Product intelligence</strong><small>Concept exploration assistant</small></div><div class="right" style="display:flex;align-items:center;gap:10px"><span>● READY</span><button class="btn small" id="clearChat" title="Clear the conversation">Clear</button></div></div>
       <div class="messages" id="messages">
         <div class="msg"><div class="msg-avatar">J</div><div class="bubble">Welcome to <strong>JAKRA Studio</strong>. Tell me what you want to create — even if it's just a rough idea.<br><br>I can help you structure the concept, think through materials and components, identify engineering questions and prepare a first product brief.<br><br>What are we making?</div></div>
       </div>
@@ -136,19 +138,19 @@
   <div class="page-head"><div><div class="eyebrow">SUPPLY NETWORK / PARTNER DISCOVERY</div><h1>Find your <span style="color:var(--lime)">makers.</span></h1><p>Explore example manufacturing profiles by capability. These are illustrative sample entries, not verified suppliers or live availability.</p></div><button class="btn" id="filterMakers">Filter capabilities ↓</button></div>
   <div class="card" style="margin-bottom:15px"><div class="form-grid"><div class="field"><label>SEARCH CAPABILITY OR PROCESS</label><input id="makerSearch" placeholder="e.g. CNC, electronics, plastics..."></div><div class="field"><label>REGION</label><select id="makerRegion"><option value="all">All regions</option><option>Asia</option><option>Europe</option><option>Africa</option></select></div></div></div>
   <div class="grid manufacturer-grid" id="makerGrid">
-    <article class="card maker" data-region="Asia" data-terms="electronics pcb assembly prototyping china"><div class="maker-image" style="background-image:url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=900&q=85')"></div><div class="maker-body"><h3>Northstar Electronics</h3><div class="maker-location">Shenzhen, China · ASIA</div><div class="maker-tags"><span class="tag">PCB assembly</span><span class="tag">Prototyping</span><span class="tag">Electronics</span></div><div class="maker-foot"><small>Illustrative profile</small><button class="btn small" onclick="contactMaker('Northstar Electronics')">View profile ↗</button></div></div></article>
-    <article class="card maker" data-region="Europe" data-terms="cnc machining aluminum precision metal germany"><div class="maker-image" style="background-image:url('https://images.unsplash.com/photo-1567789884554-0b844b597180?w=900&q=85')"></div><div class="maker-body"><h3>FormWerk Precision</h3><div class="maker-location">Stuttgart, Germany · EUROPE</div><div class="maker-tags"><span class="tag">CNC machining</span><span class="tag">Aluminium</span><span class="tag">Precision</span></div><div class="maker-foot"><small>Illustrative profile</small><button class="btn small" onclick="contactMaker('FormWerk Precision')">View profile ↗</button></div></div></article>
-    <article class="card maker" data-region="Africa" data-terms="plastic injection molding tooling south africa polymers"><div class="maker-image" style="background-image:url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=900&q=85')"></div><div class="maker-body"><h3>Ubuntu Polymer Works</h3><div class="maker-location">Johannesburg, South Africa · AFRICA</div><div class="maker-tags"><span class="tag">Injection moulding</span><span class="tag">Tooling</span><span class="tag">Polymers</span></div><div class="maker-foot"><small>Illustrative profile</small><button class="btn small" onclick="contactMaker('Ubuntu Polymer Works')">View profile ↗</button></div></div></article>
-    <article class="card maker" data-region="Asia" data-terms="sheet metal fabrication enclosure laser cutting india"><div class="maker-image" style="background-image:url('https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=900&q=85')"></div><div class="maker-body"><h3>Arc & Alloy Manufacturing</h3><div class="maker-location">Pune, India · ASIA</div><div class="maker-tags"><span class="tag">Sheet metal</span><span class="tag">Laser cutting</span><span class="tag">Enclosures</span></div><div class="maker-foot"><small>Illustrative profile</small><button class="btn small" onclick="contactMaker('Arc & Alloy Manufacturing')">View profile ↗</button></div></div></article>
-    <article class="card maker" data-region="Europe" data-terms="3d printing additive manufacturing polymer netherlands"><div class="maker-image" style="background-image:url('https://images.unsplash.com/photo-1631556097152-c39479bbff2b?w=900&q=85')"></div><div class="maker-body"><h3>LayerOne Fabrication</h3><div class="maker-location">Eindhoven, Netherlands · EUROPE</div><div class="maker-tags"><span class="tag">3D printing</span><span class="tag">Additive</span><span class="tag">Prototypes</span></div><div class="maker-foot"><small>Illustrative profile</small><button class="btn small" onclick="contactMaker('LayerOne Fabrication')">View profile ↗</button></div></div></article>
-    <article class="card maker" data-region="Africa" data-terms="assembly industrial fabrication engineering zimbabwe"><div class="maker-image" style="background-image:url('https://images.unsplash.com/photo-1567789884554-0b844b597180?w=900&q=85')"></div><div class="maker-body"><h3>Southern Cross Engineering</h3><div class="maker-location">Harare, Zimbabwe · AFRICA</div><div class="maker-tags"><span class="tag">Fabrication</span><span class="tag">Assembly</span><span class="tag">Engineering</span></div><div class="maker-foot"><small>Illustrative profile</small><button class="btn small" onclick="contactMaker('Southern Cross Engineering')">View profile ↗</button></div></div></article>
+    <article class="card maker" data-region="Asia" data-terms="electronics pcb assembly prototyping china"><div class="maker-image" style="background-image:url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=900&q=85')"></div><div class="maker-body"><h3>Northstar Electronics</h3><div class="maker-location">Shenzhen, China · ASIA</div><div class="maker-tags"><span class="tag">PCB assembly</span><span class="tag">Prototyping</span><span class="tag">Electronics</span></div><div class="maker-foot"><small>Illustrative profile</small><button class="btn small" onclick="contactMaker('Northstar Electronics')">View profile ↗</button><button class="btn small" data-shortlist data-maker="Northstar Electronics">☆ Shortlist</button></div></div></article>
+    <article class="card maker" data-region="Europe" data-terms="cnc machining aluminum precision metal germany"><div class="maker-image" style="background-image:url('https://images.unsplash.com/photo-1567789884554-0b844b597180?w=900&q=85')"></div><div class="maker-body"><h3>FormWerk Precision</h3><div class="maker-location">Stuttgart, Germany · EUROPE</div><div class="maker-tags"><span class="tag">CNC machining</span><span class="tag">Aluminium</span><span class="tag">Precision</span></div><div class="maker-foot"><small>Illustrative profile</small><button class="btn small" onclick="contactMaker('FormWerk Precision')">View profile ↗</button><button class="btn small" data-shortlist data-maker="FormWerk Precision">☆ Shortlist</button></div></div></article>
+    <article class="card maker" data-region="Africa" data-terms="plastic injection molding tooling south africa polymers"><div class="maker-image" style="background-image:url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=900&q=85')"></div><div class="maker-body"><h3>Ubuntu Polymer Works</h3><div class="maker-location">Johannesburg, South Africa · AFRICA</div><div class="maker-tags"><span class="tag">Injection moulding</span><span class="tag">Tooling</span><span class="tag">Polymers</span></div><div class="maker-foot"><small>Illustrative profile</small><button class="btn small" onclick="contactMaker('Ubuntu Polymer Works')">View profile ↗</button><button class="btn small" data-shortlist data-maker="Ubuntu Polymer Works">☆ Shortlist</button></div></div></article>
+    <article class="card maker" data-region="Asia" data-terms="sheet metal fabrication enclosure laser cutting india"><div class="maker-image" style="background-image:url('https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=900&q=85')"></div><div class="maker-body"><h3>Arc &amp; Alloy Manufacturing</h3><div class="maker-location">Pune, India · ASIA</div><div class="maker-tags"><span class="tag">Sheet metal</span><span class="tag">Laser cutting</span><span class="tag">Enclosures</span></div><div class="maker-foot"><small>Illustrative profile</small><button class="btn small" onclick="contactMaker('Arc &amp; Alloy Manufacturing')">View profile ↗</button><button class="btn small" data-shortlist data-maker="Arc &amp; Alloy Manufacturing">☆ Shortlist</button></div></div></article>
+    <article class="card maker" data-region="Europe" data-terms="3d printing additive manufacturing polymer netherlands"><div class="maker-image" style="background-image:url('https://images.unsplash.com/photo-1631556097152-c39479bbff2b?w=900&q=85')"></div><div class="maker-body"><h3>LayerOne Fabrication</h3><div class="maker-location">Eindhoven, Netherlands · EUROPE</div><div class="maker-tags"><span class="tag">3D printing</span><span class="tag">Additive</span><span class="tag">Prototypes</span></div><div class="maker-foot"><small>Illustrative profile</small><button class="btn small" onclick="contactMaker('LayerOne Fabrication')">View profile ↗</button><button class="btn small" data-shortlist data-maker="LayerOne Fabrication">☆ Shortlist</button></div></div></article>
+    <article class="card maker" data-region="Africa" data-terms="assembly industrial fabrication engineering zimbabwe"><div class="maker-image" style="background-image:url('https://images.unsplash.com/photo-1567789884554-0b844b597180?w=900&q=85')"></div><div class="maker-body"><h3>Southern Cross Engineering</h3><div class="maker-location">Harare, Zimbabwe · AFRICA</div><div class="maker-tags"><span class="tag">Fabrication</span><span class="tag">Assembly</span><span class="tag">Engineering</span></div><div class="maker-foot"><small>Illustrative profile</small><button class="btn small" onclick="contactMaker('Southern Cross Engineering')">View profile ↗</button><button class="btn small" data-shortlist data-maker="Southern Cross Engineering">☆ Shortlist</button></div></div></article>
   </div>
   <p class="side-note" style="margin-top:16px">JAKRA will need a real supplier verification process before publishing live manufacturers, capabilities, certifications, pricing or lead times.</p>
 </section>
 
 <section class="page" id="page-projects">
   <div class="page-head"><div><div class="eyebrow">YOUR WORK / PRODUCT PIPELINE</div><h1>My <span style="color:var(--lime)">projects.</span></h1><p>Keep product concepts, design work and manufacturing research organised.</p></div><button class="btn primary" onclick="go('studio')">＋ New project</button></div>
-  <div class="card"><div class="card-top"><div><div class="section-title">Project portfolio</div><div class="section-sub">Saved locally in this browser</div></div><span class="top-pill" id="projectTotal">02 PROJECTS</span></div><div class="table-wrap" style="margin-top:14px"><table class="data-table"><thead><tr><th>PROJECT</th><th>STAGE</th><th>LAST UPDATED</th><th>PLANNING BUDGET</th><th>ACTION</th></tr></thead><tbody id="projectRows"><tr><td><strong>Portable solar charger</strong></td><td><span class="status">CONCEPT</span></td><td>Today</td><td>$2,400</td><td><button class="btn small" onclick="toast('Project opened in demo mode')">Open ↗</button></td></tr><tr><td><strong>Modular desk lamp</strong></td><td><span class="status pending">RESEARCH</span></td><td>Yesterday</td><td>$1,150</td><td><button class="btn small" onclick="toast('Project opened in demo mode')">Open ↗</button></td></tr></tbody></table></div></div>
+  <div class="card"><div class="card-top"><div><div class="section-title">Project portfolio</div><div class="section-sub">Saved locally in this browser</div></div><span class="top-pill" id="projectTotal">02 PROJECTS</span></div><div class="table-wrap" style="margin-top:14px"><table class="data-table"><thead><tr><th>PROJECT</th><th>STAGE</th><th>LAST UPDATED</th><th>PLANNING BUDGET</th><th>ACTION</th></tr></thead><tbody id="projectRows"></tbody></table></div></div>
   <div class="grid quick-grid"><div class="quick" onclick="go('designer')"><div class="qicon">◇</div><strong>Continue designing</strong><small>Return to your visual concept.</small></div><div class="quick" onclick="go('viewer')"><div class="qicon">◉</div><strong>Inspect in 3D</strong><small>Open the spatial workspace.</small></div><div class="quick" onclick="go('financials')"><div class="qicon">↗</div><strong>Review estimates</strong><small>Explore the planning breakdown.</small></div></div>
 </section>
 
@@ -157,15 +159,15 @@
   <div class="grid stats">
     <div class="card"><div class="card-top"><span class="card-label">PLANNING TOTAL</span><span class="card-icon">$</span></div><div class="stat-value">$8,450</div><div class="stat-foot">Example project estimate</div></div>
     <div class="card"><div class="card-top"><span class="card-label">PROTOTYPING</span><span class="card-icon">◇</span></div><div class="stat-value">$2,100</div><div class="stat-foot">Illustrative allowance</div></div>
-    <div class="card"><div class="card-top"><span class="card-label">TOOLING & SETUP</span><span class="card-icon">⌘</span></div><div class="stat-value">$3,000</div><div class="stat-foot">Illustrative allowance</div></div>
+    <div class="card"><div class="card-top"><span class="card-label">TOOLING &amp; SETUP</span><span class="card-icon">⌘</span></div><div class="stat-value">$3,000</div><div class="stat-foot">Illustrative allowance</div></div>
     <div class="card"><div class="card-top"><span class="card-label">CONTINGENCY</span><span class="card-icon">＋</span></div><div class="stat-value">$850</div><div class="stat-foot">10% planning reserve</div></div>
   </div>
   <div class="grid money-grid">
     <div class="card"><div class="section-title">Cost structure</div><div class="section-sub">Illustrative allocation for a hypothetical product project</div><div class="money-total">$8,450 <span style="font-size:11px;color:var(--muted);font-weight:500">USD</span></div><div class="money-breakdown">
-      <div><div class="bar-line"><span>Tooling & setup</span><strong>$3,000 · 35%</strong></div><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div></div>
+      <div><div class="bar-line"><span>Tooling &amp; setup</span><strong>$3,000 · 35%</strong></div><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div></div>
       <div><div class="bar-line"><span>Prototyping</span><strong>$2,100 · 25%</strong></div><div class="bar-track"><div class="bar-fill" style="width:25%;background:#83b6a1"></div></div></div>
-      <div><div class="bar-line"><span>Materials & components</span><strong>$1,500 · 18%</strong></div><div class="bar-track"><div class="bar-fill" style="width:18%;background:#8bc9ff"></div></div></div>
-      <div><div class="bar-line"><span>Testing & iteration</span><strong>$1,000 · 12%</strong></div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#d8a27b"></div></div></div>
+      <div><div class="bar-line"><span>Materials &amp; components</span><strong>$1,500 · 18%</strong></div><div class="bar-track"><div class="bar-fill" style="width:18%;background:#8bc9ff"></div></div></div>
+      <div><div class="bar-line"><span>Testing &amp; iteration</span><strong>$1,000 · 12%</strong></div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#d8a27b"></div></div></div>
       <div><div class="bar-line"><span>Contingency</span><strong>$850 · 10%</strong></div><div class="bar-track"><div class="bar-fill" style="width:10%;background:#a89cff"></div></div></div>
     </div></div>
     <div class="card"><div class="section-title">Build your own estimate</div><div class="section-sub">Change the planning assumptions</div><div class="form-grid" style="margin-top:17px">
@@ -184,31 +186,98 @@
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const pageNames={overview:'Overview',studio:'JAKRA AI',designer:'Product designer',viewer:'3D workspace',manufacturers:'Manufacturers',projects:'My projects',financials:'Financials'};
-function go(name){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('#crumb').textContent=pageNames[name]||name;$('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(name==='overview')drawChart();if(name==='designer')resizeScene(designerScene);if(name==='viewer')resizeScene(viewerScene)}
+function go(name,skipHash){
+  if(!pageNames[name])name='overview';
+  $$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
+  $$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+  $('#crumb').textContent=pageNames[name]||name;
+  $('#sidebar').classList.remove('open');
+  if(!skipHash){try{history.replaceState(null,'','#'+name)}catch(e){location.hash=name}}
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='overview')drawChart();
+  if(name==='designer')resizeScene(designerScene);
+  if(name==='viewer')resizeScene(viewerScene);
+}
 $$('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+window.addEventListener('hashchange',()=>{const n=location.hash.slice(1);if(pageNames[n])go(n,true)});
 $('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 $('#helpBtn').onclick=()=>openModal('About this prototype','JAKRA Studio is a front-end concept demonstration. It uses local demo logic, illustrative supplier profiles and planning estimates. It does not connect to a real AI model, CAD engine, manufacturer network, payment provider or production system.');
 function openModal(title,text){$('#modalTitle').textContent=title;$('#modalText').textContent=text;$('#modal').classList.add('show')}
 $('#modalClose').onclick=()=>$('#modal').classList.remove('show');$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')});
 
-// Lightweight local persistence for this browser only.
-function getSaved(){try{return JSON.parse(localStorage.getItem('jakraProjects')||'[]')}catch(e){return[]}}
-function saveSaved(items){localStorage.setItem('jakraProjects',JSON.stringify(items))}
-function refreshProjects(){const items=getSaved();const count=2+items.length;$('#projectCount').textContent=String(count).padStart(2,'0');$('#statProjects').textContent=String(count).padStart(2,'0');$('#projectTotal').textContent=count+' PROJECTS';if(items.length){$('#projectRows').innerHTML=items.map((p,i)=>`<tr><td><strong>${escapeHtml(p.name)}</strong></td><td><span class="status">CONCEPT</span></td><td>Just now</td><td>Not estimated</td><td><button class="btn small" onclick="toast('Saved local concept')">Open ↗</button></td></tr>`).join('')+`<tr><td><strong>Portable solar charger</strong></td><td><span class="status">CONCEPT</span></td><td>Today</td><td>$2,400</td><td><button class="btn small" onclick="toast('Project opened in demo mode')">Open ↗</button></td></tr><tr><td><strong>Modular desk lamp</strong></td><td><span class="status pending">RESEARCH</span></td><td>Yesterday</td><td>$1,150</td><td><button class="btn small" onclick="toast('Project opened in demo mode')">Open ↗</button></td></tr>`:null}}
+// ---- Local persistence (this browser only) ----
+function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v===null||v===undefined?fallback:v}catch(e){return fallback}}
+function write(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+function getSaved(){const v=read('jakraProjects',[]);return Array.isArray(v)?v:[]}
+function saveSaved(items){write('jakraProjects',items)}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-refreshProjects();
+
+const DEMO_PROJECTS=[{name:'Portable solar charger',stage:'CONCEPT',cls:'',updated:'Today',budget:'$2,400'},{name:'Modular desk lamp',stage:'RESEARCH',cls:'pending',updated:'Yesterday',budget:'$1,150'}];
+function renderProjects(){
+  const saved=getSaved();
+  const count=DEMO_PROJECTS.length+saved.length;
+  $('#projectCount').textContent=String(count).padStart(2,'0');
+  $('#statProjects').textContent=String(count).padStart(2,'0');
+  $('#projectTotal').textContent=count+' PROJECTS';
+  const savedRows=saved.map((p,i)=>`<tr><td><strong>${escapeHtml(p.name)}</strong></td><td><span class="status">${escapeHtml(p.stage||'CONCEPT')}</span></td><td>${escapeHtml(p.updated||'Today')}</td><td>${escapeHtml(p.budget||'Not estimated')}</td><td><div class="row-actions"><button class="btn small" onclick="openProject(${i})">Open ↗</button><button class="btn small" onclick="deleteProject(${i})">Delete</button></div></td></tr>`).join('');
+  const demoRows=DEMO_PROJECTS.map(p=>`<tr><td><strong>${p.name}</strong></td><td><span class="status ${p.cls}">${p.stage}</span></td><td>${p.updated}</td><td>${p.budget}</td><td><button class="btn small" onclick="toast('Sample project — read only in this demo')">Open ↗</button></td></tr>`).join('');
+  $('#projectRows').innerHTML=savedRows+demoRows;
+  $('#statIterations').textContent=String(14+saved.length).padStart(2,'0');
+}
+function deleteProject(i){
+  const arr=getSaved();const p=arr[i];if(!p)return;
+  arr.splice(i,1);saveSaved(arr);renderProjects();toast('“'+p.name+'” deleted');
+}
+
+// ---- Designer state <-> project list ----
+function currentDesign(){
+  const active=$('.swatch.active');
+  return {name:($('#productName').value||'').trim()||'Untitled concept',type:$('#objectType').value,color:active?active.dataset.color:'#c8f169',width:Number($('#widthRange').value),height:Number($('#heightRange').value),notes:$('#designNotes').value};
+}
+function persistDesign(){write('jakraDesign',currentDesign())}
+function applyDesign(d){
+  if(!d)return;
+  if(d.name)$('#productName').value=d.name;
+  if(d.type)$('#objectType').value=d.type;
+  if(d.notes!==undefined)$('#designNotes').value=d.notes;
+  if(d.color)$$('.swatch').forEach(x=>x.classList.toggle('active',x.dataset.color===d.color));
+  if(d.width){$('#widthRange').value=d.width;$('#widthValue').textContent=Number(d.width).toFixed(2)+'×'}
+  if(d.height){$('#heightRange').value=d.height;$('#heightValue').textContent=Number(d.height).toFixed(2)+'×'}
+  if(designerScene){
+    if(d.type)designerScene.setType(d.type);
+    if(d.color)designerScene.setColor(d.color);
+    designerScene.setScale(Number($('#widthRange').value),Number($('#heightRange').value));
+  }
+  $('#previewTitle').textContent=($('#productName').value||'Untitled concept')+' / Visual concept';
+}
+function openProject(i){
+  const p=getSaved()[i];if(!p)return;
+  applyDesign({name:p.name,type:p.type,color:p.color,width:p.width,height:p.height,notes:p.notes});
+  go('designer');
+  toast('Loaded “'+p.name+'” into the designer');
+}
 
 // Canvas activity chart
 function drawChart(){const c=$('#activityChart');if(!c)return;const rect=c.getBoundingClientRect();const dpr=window.devicePixelRatio||1;c.width=rect.width*dpr;c.height=rect.height*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);const w=rect.width,h=rect.height;const vals=[32,48,39,70,56,83,67],vals2=[18,27,24,35,30,43,39],labels=['MON','TUE','WED','THU','FRI','SAT','SUN'];x.clearRect(0,0,w,h);for(let i=0;i<4;i++){const y=15+i*(h-42)/3;x.strokeStyle='#202b24';x.lineWidth=1;x.beginPath();x.moveTo(8,y);x.lineTo(w-8,y);x.stroke()}const max=100,step=(w-35)/(vals.length-1);function line(a,color,fill){x.beginPath();a.forEach((v,i)=>{const px=17+i*step,py=h-24-(v/max)*(h-45);i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle=color;x.lineWidth=2.2;x.stroke();if(fill){x.lineTo(17+(a.length-1)*step,h-24);x.lineTo(17,h-24);x.closePath();const g=x.createLinearGradient(0,10,0,h);g.addColorStop(0,'#c8f16930');g.addColorStop(1,'#c8f16900');x.fillStyle=g;x.fill()}a.forEach((v,i)=>{const px=17+i*step,py=h-24-(v/max)*(h-45);x.fillStyle=color;x.beginPath();x.arc(px,py,3,0,Math.PI*2);x.fill()})}line(vals2,'#5e8170',false);line(vals,'#c8f169',true);x.fillStyle='#758279';x.font='9px DM Mono';x.textAlign='center';labels.forEach((l,i)=>x.fillText(l,17+i*step,h-5))}
 window.addEventListener('resize',()=>{drawChart();resizeScene(designerScene);resizeScene(viewerScene)});setTimeout(drawChart,120);
 
-// JAKRA AI local demo response logic. Not a real connected LLM.
+// JAKRA AI local demo response logic. Not a real connected LLM. Chat is saved between visits.
 const messages=$('#messages'),input=$('#chatInput');
-function addMsg(text,who='ai'){const d=document.createElement('div');d.className='msg '+(who==='user'?'user':'');d.innerHTML=`<div class="msg-avatar">${who==='user'?'JD':'J'}</div><div class="bubble">${text}</div>`;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
+const WELCOME=messages.innerHTML;
+function loadChat(){const v=read('jakraChat',[]);return Array.isArray(v)?v:[]}
+let chatLog=loadChat();
+function paintChat(){
+  if(!chatLog.length){messages.innerHTML=WELCOME;return}
+  messages.innerHTML='';
+  chatLog.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.who==='user'?'user':'');d.innerHTML=`<div class="msg-avatar">${m.who==='user'?'JD':'J'}</div><div class="bubble">${m.html}</div>`;messages.appendChild(d)});
+  messages.scrollTop=messages.scrollHeight;
+}
+function addMsg(text,who='ai'){const d=document.createElement('div');d.className='msg '+(who==='user'?'user':'');d.innerHTML=`<div class="msg-avatar">${who==='user'?'JD':'J'}</div><div class="bubble">${text}</div>`;messages.appendChild(d);messages.scrollTop=messages.scrollHeight;chatLog.push({who,html:text});if(chatLog.length>40)chatLog=chatLog.slice(-40);write('jakraChat',chatLog)}
 function localAnswer(q){const lower=q.toLowerCase();let topic='your product';if(lower.includes('solar'))topic='the solar-powered charger';else if(lower.includes('irrig'))topic='the smart irrigation device';else if(lower.includes('lamp'))topic='the modular desk lamp';else if(lower.includes('phone'))topic='the phone concept';let response=`Let's structure <strong>${topic}</strong> before jumping into manufacturing.<br><br><strong>1. Define the job</strong><ul><li>Who will use it?</li><li>What problem does it solve better than existing options?</li><li>Where and under what conditions will it be used?</li></ul><strong>2. Break it into systems</strong><ul><li>Enclosure and mechanical structure</li><li>Core functional components</li><li>Power, controls and user interface (if needed)</li><li>Assembly, maintenance and repair</li></ul><strong>3. Validate the unknowns</strong><ul><li>Performance targets and operating limits</li><li>Material and process suitability</li><li>Safety, testing and applicable standards</li></ul><br>To make the next step useful, tell me the intended user and the single most important thing this product must do.`;if(lower.includes('cost')||lower.includes('budget'))response=`For an early prototype, separate the budget into <strong>five buckets</strong>:<ul><li>Engineering and design time</li><li>Prototype materials and components</li><li>Fabrication, tooling or 3D printing</li><li>Testing, iteration and compliance research</li><li>Shipping and contingency</li></ul>Do not treat a rough estimate as a quote. The biggest unknowns are usually design complexity, materials, tolerances, tooling and minimum order quantity. I can help build a planning estimate once the product scope is clearer.`;if(lower.includes('material'))response=`Material choice depends on function, environment, volume and manufacturing process. Start with requirements rather than picking a material because it looks good:<ul><li>Strength, stiffness and impact needs</li><li>Heat, moisture, UV or chemical exposure</li><li>Weight and surface finish</li><li>Repairability and recyclability</li><li>Available processes and supplier capability</li></ul>We can compare candidate materials at a high level, then have an engineer verify the final selection.`;if(lower.includes('engineer')||lower.includes('verify')||lower.includes('safety'))response=`Before manufacturing, a qualified engineer should review:<ul><li>Requirements and intended use</li><li>Loads, tolerances and failure modes</li><li>Electrical, thermal or mechanical safety where relevant</li><li>Material specifications and supplier process controls</li><li>Prototype test plan and acceptance criteria</li><li>Relevant local and international standards</li></ul>JAKRA should help organise evidence and questions — not replace professional sign-off.`;if(lower.includes('what information')||lower.includes('need from me'))response=`A useful starting brief needs only a few things:<ul><li><strong>Purpose:</strong> what problem should it solve?</li><li><strong>User:</strong> who needs it?</li><li><strong>Context:</strong> where will it be used?</li><li><strong>Must-haves:</strong> the top three requirements</li><li><strong>Constraints:</strong> target price, size, power, materials or deadline</li></ul>You can begin with incomplete answers. We can make assumptions visible and refine them.`;return response}
 function sendChat(){const q=input.value.trim();if(!q)return;addMsg(escapeHtml(q),'user');input.value='';setTimeout(()=>addMsg(localAnswer(q),'ai'),350)}
 $('#sendBtn').onclick=sendChat;input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});function usePrompt(p){input.value=p;sendChat()}
+$('#clearChat').onclick=()=>{chatLog=[];write('jakraChat',[]);paintChat();toast('Conversation cleared')};
 
 // Three.js shared helpers and scenes
 let designerScene=null,viewerScene=null;
@@ -236,18 +305,59 @@ function makeScene(host,kind){if(!window.THREE){host.innerHTML+='<div class="emp
 }
 function resizeScene(s){if(s)s.resize()}
 const ds=$('#designerStage'),vs=$('#viewerStage');designerScene=makeScene(ds,'designer');viewerScene=makeScene(vs,'viewer');
-if(designerScene){$('#rotateToggle').onclick=()=>{designerScene.setRotate(!designerScene.rotating);designerScene.rotating=!designerScene.rotating;$('#rotateToggle').textContent=designerScene.rotating?'Ⅱ':'▶'};$('#resetView').onclick=()=>designerScene.reset();$('#objectType').onchange=e=>designerScene.setType(e.target.value);$$('.swatch').forEach(b=>b.onclick=()=>{$$('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');designerScene.setColor(b.dataset.color)});$('#widthRange').oninput=e=>{$('#widthValue').textContent=Number(e.target.value).toFixed(2)+'×';designerScene.setScale(Number(e.target.value),Number($('#heightRange').value))};$('#heightRange').oninput=e=>{$('#heightValue').textContent=Number(e.target.value).toFixed(2)+'×';designerScene.setScale(Number($('#widthRange').value),Number(e.target.value))};$('#applyDesign').onclick=()=>{$('#previewTitle').textContent=($('#productName').value||'Untitled concept')+' / Visual concept';toast('Design parameters applied to preview')};$('#saveDesign').onclick=()=>{const name=$('#productName').value.trim()||'Untitled concept';const arr=getSaved();arr.unshift({name,created:Date.now(),notes:$('#designNotes').value});saveSaved(arr);refreshProjects();toast('Design saved to this browser')}}
+if(designerScene){
+  designerScene.rotating=true;
+  $('#rotateToggle').onclick=()=>{designerScene.setRotate(!designerScene.rotating);designerScene.rotating=!designerScene.rotating;$('#rotateToggle').textContent=designerScene.rotating?'Ⅱ':'▶'};
+  $('#resetView').onclick=()=>designerScene.reset();
+  $('#objectType').onchange=e=>{designerScene.setType(e.target.value);persistDesign()};
+  $$('.swatch').forEach(b=>b.onclick=()=>{$$('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');designerScene.setColor(b.dataset.color);persistDesign()});
+  $('#widthRange').oninput=e=>{$('#widthValue').textContent=Number(e.target.value).toFixed(2)+'×';designerScene.setScale(Number(e.target.value),Number($('#heightRange').value));persistDesign()};
+  $('#heightRange').oninput=e=>{$('#heightValue').textContent=Number(e.target.value).toFixed(2)+'×';designerScene.setScale(Number($('#widthRange').value),Number(e.target.value));persistDesign()};
+  ['productName','designNotes'].forEach(id=>$('#'+id).addEventListener('input',persistDesign));
+  $('#applyDesign').onclick=()=>{$('#previewTitle').textContent=($('#productName').value||'Untitled concept')+' / Visual concept';persistDesign();toast('Design parameters applied to preview')};
+  $('#saveDesign').onclick=()=>{
+    const d=currentDesign();
+    const arr=getSaved();
+    arr.unshift({name:d.name,type:d.type,color:d.color,width:d.width,height:d.height,notes:d.notes,stage:'CONCEPT',updated:'Just now',budget:($('#customTotal')?$('#customTotal').textContent:'Not estimated'),created:Date.now()});
+    saveSaved(arr);renderProjects();toast('“'+d.name+'” saved to this browser');
+  };
+  applyDesign(read('jakraDesign',null)||{});
+}
 if(viewerScene){$$('[data-view]').forEach(b=>b.onclick=()=>{$$('[data-view]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const v=b.dataset.view;if(v==='front')viewerScene.group.rotation.set(0,0,0);if(v==='side')viewerScene.group.rotation.set(0,Math.PI/2,0);if(v==='top')viewerScene.group.rotation.set(-Math.PI/2,0,0);if(v==='orbit')viewerScene.group.rotation.set(0,0,0)});$$('[data-layer]').forEach(b=>b.onclick=()=>{b.classList.toggle('active');const on=b.classList.contains('active');b.querySelector('span').textContent=on?'VISIBLE':'HIDDEN';const state={shell:true,core:true,details:true};$$('[data-layer]').forEach(x=>state[x.dataset.layer]=x.classList.contains('active'));viewerScene.setLayers(state.shell,state.core,state.details)})}
 
-// Manufacturer filtering and contact simulation.
+// Manufacturer filtering, shortlist and contact simulation.
 function filterMakers(){const q=$('#makerSearch').value.toLowerCase(),r=$('#makerRegion').value;$$('.maker').forEach(card=>{const ok=(r==='all'||card.dataset.region===r)&&(!q||card.dataset.terms.includes(q)||card.innerText.toLowerCase().includes(q));card.style.display=ok?'':'none'})}
 $('#makerSearch').addEventListener('input',filterMakers);$('#makerRegion').addEventListener('change',filterMakers);$('#filterMakers').onclick=()=>{$('#makerSearch').focus();toast('Search by process, material or capability')};
 function contactMaker(name){openModal('Sample manufacturer profile',name+' is an illustrative profile in this demo. No real supplier has been contacted. A real JAKRA workflow would verify the company, inspect certifications and capabilities, collect a technical RFQ and obtain written quotations before shortlisting.');}
+function getShortlist(){const v=read('jakraShortlist',[]);return Array.isArray(v)?v:[]}
+function syncShortlist(){
+  const list=getShortlist();
+  $$('[data-shortlist]').forEach(b=>{const on=list.indexOf(b.dataset.maker)>-1;b.classList.toggle('shortlisted',on);b.textContent=on?'★ Shortlisted':'☆ Shortlist'});
+  const el=$('#statMakers'),foot=$('#statMakersFoot');
+  if(el)el.textContent=String(list.length).padStart(2,'0');
+  if(foot)foot.textContent=list.length?'Shortlisted from the demo directory':'Shortlist profiles to track them here';
+}
+function toggleMaker(name){
+  let list=getShortlist();
+  if(list.indexOf(name)>-1){list=list.filter(x=>x!==name);toast(name+' removed from shortlist')}
+  else{list.push(name);toast(name+' added to shortlist')}
+  write('jakraShortlist',list);syncShortlist();
+}
+document.addEventListener('click',e=>{const b=e.target.closest?e.target.closest('[data-shortlist]'):null;if(b)toggleMaker(b.dataset.maker)});
 
-// Planning calculator and CSV export
-function calculate(){const units=Math.max(1,Number($('#units').value)||1),unit=Math.max(0,Number($('#unitCost').value)||0),setup=Math.max(0,Number($('#setupCost').value)||0),pct=Math.max(0,Math.min(100,Number($('#contingency').value)||0));const base=units*unit+setup,total=base*(1+pct/100);$('#customTotal').textContent='$'+total.toLocaleString('en-US',{maximumFractionDigits:2});$('#customFormula').textContent=`${units} units × $${unit} + $${setup.toLocaleString()} setup + ${pct}% reserve`}
-$('#recalc').onclick=()=>{calculate();toast('Estimate recalculated')};['units','unitCost','setupCost','contingency'].forEach(id=>$('#'+id).addEventListener('input',calculate));calculate();
+// Planning calculator and CSV export (assumptions are remembered in this browser)
+const FIN_FIELDS=['units','unitCost','setupCost','contingency'];
+function calculate(){const units=Math.max(1,Number($('#units').value)||1),unit=Math.max(0,Number($('#unitCost').value)||0),setup=Math.max(0,Number($('#setupCost').value)||0),pct=Math.max(0,Math.min(100,Number($('#contingency').value)||0));const base=units*unit+setup,total=base*(1+pct/100);$('#customTotal').textContent='$'+total.toLocaleString('en-US',{maximumFractionDigits:2});$('#customFormula').textContent=`${units} units × $${unit} + $${setup.toLocaleString()} setup + ${pct}% reserve`;const d={};FIN_FIELDS.forEach(id=>d[id]=$('#'+id).value);write('jakraFinance',d);const v=$('#statValue');if(v)v.textContent='$'+total.toLocaleString('en-US',{maximumFractionDigits:0})}
+(function restoreFinance(){const d=read('jakraFinance',{});if(!d)return;FIN_FIELDS.forEach(id=>{if(d[id]!==undefined&&d[id]!=='')$('#'+id).value=d[id]})})();
+$('#recalc').onclick=()=>{calculate();toast('Estimate recalculated')};FIN_FIELDS.forEach(id=>$('#'+id).addEventListener('input',calculate));calculate();
 $('#exportCosts').onclick=()=>{const rows=[['Category','Illustrative USD'],['Tooling and setup',3000],['Prototyping',2100],['Materials and components',1500],['Testing and iteration',1000],['Contingency',850],['Total',8450]];const csv=rows.map(r=>r.join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jakra-illustrative-project-estimate.csv';a.click();URL.revokeObjectURL(url);toast('Estimate exported')};
+
+// ---- Boot: restore saved state and honour deep links (studio.html#designer etc.) ----
+renderProjects();
+syncShortlist();
+paintChat();
+const startPage=location.hash.slice(1);
+if(pageNames[startPage])go(startPage,true);else go('overview',true);
 </script>
 </body>
 </html>
